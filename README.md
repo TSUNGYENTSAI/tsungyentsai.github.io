@@ -16,9 +16,9 @@ using the user-selected visual prototype v3 as the baseline.
 
 ## Visual style
 
-The homepage and articles share the warm-white / muted-green
-visual guide from `career/50_career_assets/presentations/visual-style/`
-(version 1.0, 2026-09-15). Shared tokens, typography, responsive layout, and
+The homepage and articles follow the warm-white / muted-green
+[Personal Visual System](https://github.com/TSUNGYENTSAI/personal-visual-system)
+(specification 1.4). Breakpoints follow the guide: 960 px and 640 px. Shared tokens, typography, responsive layout, and
 keyboard focus states live in `stylesheets/styles.css`; homepage layout is
 scoped to `.home-page` in `stylesheets/homepage.css`. Existing article
 figures live in `stylesheets/article-figures.css` and use the same tokens.

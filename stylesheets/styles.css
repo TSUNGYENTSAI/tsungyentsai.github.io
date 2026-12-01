@@ -1,5 +1,6 @@
-/* Visual source: career/50_career_assets/presentations/visual-style/
-   visual-style-guide.md v1.0 (2026-09-15).
+/* Visual source: personal-visual-system, visual-style-guide.md 1.4
+   (https://github.com/TSUNGYENTSAI/personal-visual-system).
+   Breakpoints follow the guide: 960 px and 640 px.
    Website refinement: neutral text, fewer decorative rules; green is reserved
    for interaction feedback and meaningful diagram accents. */
 @import url("article-figures.css");
@@ -236,7 +237,7 @@ thead { border-top: 2px solid var(--accent-line); }
   .writing-section { grid-template-columns: 1fr; gap: 0; }
   .work-list { gap: 24px; }
 }
-@media (max-width: 720px) {
+@media (max-width: 640px) {
   .wrapper { padding: 0 24px; }
   body { font-size: 17px; overflow-wrap: break-word; }
   h1, .article-page h1 { font-size: 34px; }
