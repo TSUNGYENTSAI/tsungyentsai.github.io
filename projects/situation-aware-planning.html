@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Situation-Aware Planning | Tsung-Yen Tsai</title>
+    <meta name="description" content="A simulated warehouse robot that overtakes, waits and takes detours because a search has to obey explicit rules. Method, measurements and limits.">
+    <link rel="canonical" href="https://tsungyentsai.github.io/projects/situation-aware-planning.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsungyentsai.github.io/projects/situation-aware-planning.html">
+    <meta property="og:title" content="Situation-Aware Planning">
+    <meta property="og:description" content="A simulated warehouse robot that overtakes, waits and takes detours because a search has to obey explicit rules. Method, measurements and limits.">
+    <meta property="og:image" content="https://tsungyentsai.github.io/assets/media/og-situation-aware-planning.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A simulated warehouse robot drives around a box by borrowing the oncoming lane.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../stylesheets/styles.css?v=20261223d">
+    <link rel="stylesheet" href="../stylesheets/homepage.css?v=20261223d">
+    <script src="../javascripts/site.js?v=20261223d" defer></script>
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#FCFCFA">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body class="home-page project-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="home-header wrap">
+      <p class="home-name"><a href="../index.html">Tsung-Yen Tsai</a></p>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../writing.html">Writing</a>
+        <a href="../index.html#career">Experience</a>
+        <a href="../resume.html">Resume</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="wrap">
+      <div class="project-intro" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title"><span class="nowrap">Situation-Aware</span> Planning</h1>
+          <p class="lead">How should a robot drive in a building it shares with people?</p>
+          <p class="project-status">Independent research · 2D simulation · Not tested on a real robot</p>
+          <ul class="project-links">
+            <li><a class="primary" href="https://tsungyentsai.github.io/situation-aware-planning/web/">Try it in the browser</a></li>
+            <li><a href="https://youtu.be/yxL8-Q3U0xI">Film, 4:29</a></li>
+            <li><a href="https://youtube.com/shorts/vxZ32FyB5co">Short, 0:30</a></li>
+            <li><a href="https://github.com/TSUNGYENTSAI/situation-aware-planning">Code on GitHub</a></li>
+          </ul>
+        </div>
+        <figure class="clip">
+          <video muted playsinline controls preload="none" width="1064" height="598"
+            poster="../assets/media/situation-aware-planning.webp"
+            aria-label="Simulation. A box blocks the robot's lane. While the oncoming lane has a price, the robot drives around the box. Once the oncoming lane is forbidden, it takes the next aisle.">
+            <source src="../assets/media/situation-aware-planning.mp4" type="video/mp4">
+          </video>
+          <figcaption>Same box, same planner. First the oncoming lane has a price, then it is forbidden.</figcaption>
+        </figure>
+      </div>
+
+      <section class="split" aria-labelledby="finding">
+        <h2 id="finding">What I found</h2>
+        <div class="prose">
+          <p class="finding">Change one rule, and the same planner finds a different way to drive.</p>
+          <p>If the oncoming lane has a price, the robot goes around the box. If that lane is forbidden, it takes the next aisle. Neither manoeuvre is written in the code.</p>
+          <p>It also means that a single rule can be tested. In simulation, slowing down before every crossing cut the cases where the robot saw somebody too late to stop from 4.0 to 2.3 per hour, for about 3% fewer jobs. <a href="#results">How I measured it</a></p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="problem">
+        <h2 id="problem">Why geometry is not enough</h2>
+        <div class="prose">
+          <p>A map of free and blocked floor is enough to find a path. It is not enough to drive well. The free floor next to a box may be the oncoming lane. The next few metres may be a crossing that somebody is about to use. A robot that knows only shapes cannot tell the difference.</p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="method">
+        <h2 id="method">How it plans</h2>
+        <div class="prose">
+          <ol>
+            <li><strong>The map says what places mean.</strong> Roads, walkways and stations are drawn by hand. Lane directions, junctions, crossings and blind corners are worked out from them.</li>
+            <li><strong>Rules are constraints.</strong> The engine knows four kinds of rule and no manoeuvres.</li>
+            <li><strong>A search finds the cheapest plan within the rules,</strong> over place, heading and time. Overtaking, waiting and detours are results of that search.</li>
+            <li><strong>A plan may end only where stopping is allowed.</strong> In an open lane, three seconds ahead are enough. Before a one-lane aisle, the robot plans to the far end.</li>
+          </ol>
+          <p>One rule of each kind, shortened:</p>
+          <pre tabindex="0" aria-label="Four rules in YAML"><code>- {id: travel_direction, cost: 4,       where: against_lane}
+- {id: people_first,     forbid: true,  where: person_there}
+- {id: keep_aisle_clear, no_stop: true, where: in_single_lane}
+- {id: slow_near_people, limit: 0.6,    where: person_close}</code></pre>
+          <figure>
+            <div class="figure-scroll" tabindex="0" role="group" aria-label="Three routes in the same aisle"><img src="../assets/media/situation-aware-rulebook.webp" width="1760" height="472" loading="lazy" decoding="async" alt="The same aisle three times. With the normal rulebook the robot borrows the other lane to pass a box. With travel direction as a hard rule it goes round through the next aisle. With left-hand traffic it does the mirror image."></div>
+            <figcaption>The same planner three times: the normal rulebook, one rule changed, and left-hand traffic in the map.</figcaption>
+          </figure>
+          <p>Because behaviour comes from rules, the robot can also explain itself. It plans again without a rule, and if the plan changes, that rule mattered.</p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="results">
+        <h2 id="results">What I measured</h2>
+        <div class="prose">
+          <p>All of this is simulation. The robot shares a warehouse with 9 people, 2 forklifts, and things on the floor that it only knows once it sees them.</p>
+          <table class="results">
+            <thead><tr><th scope="col">Question</th><th scope="col">Result</th><th scope="col">Keep in mind</th></tr></thead>
+            <tbody>
+              <tr><td><strong>What do the rules about people buy?</strong></td><td>Without them the robot touched somebody in 18 of 32 runs, with them in none. They cost about one job in eight.</td><td>Runs of 5 minutes. Only contacts while the robot moves are counted.</td></tr>
+              <tr><td><strong>Does that hold for longer?</strong></td><td>No contact while moving in 300 runs, 20 hours of driving.</td><td>The simulated robot stops at once. A real one has to brake, and by that measure it still sees people too late two to three times an hour.</td></tr>
+              <tr><td><strong>Is it worth slowing down before every crossing?</strong></td><td>People seen too late to stop fell from 4.0 to 2.3 per hour, for about 3% fewer jobs.</td><td>260 random days of 4 minutes under each rulebook.</td></tr>
+              <tr><td><strong>Does it help to look further ahead?</strong></td><td>For one robot, hardly. With several robots, a fixed 3 seconds ended in gridlock.</td><td>6 runs per setting. No people in the scenes with several robots.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="learned">
+        <h2 id="learned">Compared with a learned driver</h2>
+        <div class="prose">
+          <p>I trained a small network to imitate the planner. In the building it was trained in, it does about as many jobs and breaks a rule in about one of 110 decisions. Then I changed one line of the rulebook. The search went round through the next aisle, and the network drove on as before.</p>
+          <p>With the rulebook as a guard over every step, the network broke no rule, but it circled in front of the box and never arrived. A guard can say no. It cannot say what to do instead.</p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="thesis">
+        <h2 id="thesis">What changed since my thesis</h2>
+        <div class="prose">
+          <p>In my 2021 master’s thesis I wrote a reaction by hand for every situation that mattered. Each new situation needed a new entry, and with several obstacles the reactions got in each other’s way.</p>
+          <p>Here I write down what must hold, and a search finds what to do. The idea comes from the thesis. The code and all figures are new.</p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="limits">
+        <h2 id="limits">Limits</h2>
+        <div class="prose">
+          <ul>
+            <li>It is a 2D simulation with perfect sensing inside the field of view.</li>
+            <li>The simulated people stop for the robot or walk around it. Real people are less predictable.</li>
+            <li>Towards people, safety is measured, not guaranteed. The emergency stop for somebody stepping in front of the robot is built into the simulator, not planned.</li>
+            <li>The robot does not notice when it stops making progress. With both aisles blocked and the oncoming lane forbidden, it keeps every rule and never arrives. The film shows this case.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="more">
+        <h2 id="more">Read more</h2>
+        <div class="prose">
+          <ul>
+            <li><a href="https://github.com/TSUNGYENTSAI/situation-aware-planning/blob/main/docs/how-it-works.md">How it works</a>, <a href="https://github.com/TSUNGYENTSAI/situation-aware-planning/blob/main/docs/results.md">all results</a> and <a href="https://github.com/TSUNGYENTSAI/situation-aware-planning/blob/main/docs/from-thesis.md">the comparison with the thesis</a></li>
+            <li><a href="https://github.com/TSUNGYENTSAI/situation-aware-planning/blob/main/docs/rule-lab.md">The rule lab</a>: testing a changed rule before accepting it</li>
+            <li><a href="https://github.com/TSUNGYENTSAI/situation-aware-planning/blob/main/learn/README.md">The learned driver</a> and its limits</li>
+            <li>Related article: <a href="../posts/same-worlds-different-decisions.html">Same Worlds, Different Decisions</a></li>
+          </ul>
+          <p>The direction is mine, and the code was written together with Claude.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer wrap">
+      <p>Tsung-Yen Tsai · New Taipei, Taiwan</p>
+      <nav class="link-row" aria-label="Footer">
+        <a href="https://github.com/tsungyentsai">GitHub</a>
+        <a href="https://www.linkedin.com/in/tsungyentsai">LinkedIn</a>
+        <a href="../resume.html">Resume</a>
+        <a href="mailto:tsungyentsai.work@gmail.com">Email</a>
+      </nav>
+    </footer>
+  </body>
+</html>

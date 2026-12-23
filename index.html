@@ -1,185 +1,205 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>蔡宗諺 Tsung-Yen Tsai | Robotics / Simulation / Physical AI</title>
-    <meta name="description" content="蔡宗諺 Tsung-Yen Tsai，做過多機器人部署、倉儲自動化與半導體設施規劃。分享關於模擬、驗證與工程判斷的思考。">
-    <link rel="stylesheet" href="stylesheets/styles.css?v=20261201-breakpoints">
-    <link rel="stylesheet" href="stylesheets/homepage.css?v=20261201-breakpoints">
+    <title>Tsung-Yen Tsai | Robotics &amp; Autonomous Systems</title>
+    <meta name="description" content="Tsung-Yen Tsai builds planning, coordination and simulation systems for complex physical environments. Experience, projects and technical writing.">
+    <link rel="canonical" href="https://tsungyentsai.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tsungyentsai.github.io/">
+    <meta property="og:title" content="Tsung-Yen Tsai | Robotics &amp; Autonomous Systems">
+    <meta property="og:description" content="Planning, coordination and simulation systems for complex physical environments.">
+    <meta property="og:image" content="https://tsungyentsai.github.io/assets/media/og-situation-aware-planning.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A simulated warehouse robot drives around a box by borrowing the oncoming lane.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="stylesheets/styles.css?v=20261223d">
+    <link rel="stylesheet" href="stylesheets/homepage.css?v=20261223d">
+    <script src="javascripts/site.js?v=20261223d" defer></script>
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#FCFCFA">
     <meta name="viewport" content="width=device-width, initial-scale=1">
   </head>
   <body class="home-page">
-    <a class="skip-link" href="#main-content">跳到主要內容</a>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="home-header wrap">
-      <a class="home-name" href="index.html"><span lang="en">Tsung-Yen Tsai</span><span>蔡宗諺</span></a>
-      <nav aria-label="主要導覽">
-        <a href="#career">經歷</a>
-        <a href="#judgments">公開判斷</a>
-        <a href="#writing">文章</a>
-        <a href="#thinking">最近在想</a>
+      <p class="home-name is-home"><a href="index.html">Tsung-Yen Tsai</a></p>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#writing">Writing</a>
+        <a href="#career">Experience</a>
+        <a href="resume.html">Resume</a>
       </nav>
     </header>
 
     <main id="main-content" tabindex="-1" class="wrap">
       <section class="hero" id="about" aria-labelledby="hero-name">
         <div class="hero-copy">
-          <h1 id="hero-name" class="hero-name">蔡宗諺</h1>
-          <p class="hero-role" lang="en">Robotics / Simulation / Physical AI</p>
-          <p class="hero-scope">過去幾年，做過多機器人部署、倉儲自動化與半導體設施規劃。</p>
-          <p class="hero-intro">題目一直在變，但反覆處理的都是同一類問題：<strong>怎麼把複雜的物理世界抽象成可以驗證、比較與改善的工程問題。</strong></p>
-          <div class="hero-meta">
-            <span lang="en">New Taipei, Taiwan</span>
-            <nav aria-label="個人連結">
-              <a href="https://www.linkedin.com/in/tsungyentsai" target="_blank" rel="noopener" lang="en">LinkedIn</a>
-              <a href="https://github.com/tsungyentsai" target="_blank" rel="noopener" lang="en">GitHub</a>
-              <a href="resume.html" lang="en" aria-label="Resume — General 履歷">Resume</a>
-              <a href="mailto:tsungyentsai.work@gmail.com">Email</a>
-            </nav>
-          </div>
+          <h1 id="hero-name">Tsung-Yen Tsai <span lang="zh-Hant">蔡宗諺</span></h1>
+          <p class="hero-field">Robotics &amp; Autonomous Systems</p>
+          <p class="hero-statement">I build planning, coordination, and simulation systems for complex physical environments, with a focus on reliable execution and validation.</p>
+          <p class="hero-now">Technical Lead, AI Team at MetAI · Taiwan</p>
+          <nav class="link-row" aria-label="Profiles and contact">
+            <a href="resume.html">Resume</a>
+            <a href="https://github.com/tsungyentsai">GitHub</a>
+            <a href="https://www.linkedin.com/in/tsungyentsai">LinkedIn</a>
+            <a href="mailto:tsungyentsai.work@gmail.com">Email</a>
+          </nav>
         </div>
-        <figure class="hero-portrait">
-          <img src="assets/images/yen-cutout.png" alt="海邊的個人插畫肖像" width="1541" height="1021" fetchpriority="high" decoding="async">
-        </figure>
+        <img class="hero-portrait" src="assets/images/yen-cutout.webp" alt="Illustrated portrait of Tsung-Yen Tsai by the sea" width="800" height="530" fetchpriority="high" decoding="async">
       </section>
 
-      <section class="career-strip" id="career" aria-labelledby="career-heading">
-        <div class="career-heading">
-          <h2 id="career-heading">經歷</h2>
-        </div>
-        <div class="career-scroll" role="region" aria-label="學歷與經歷時間軸，可左右捲動" tabindex="0">
-          <ol class="career-timeline">
-            <li><time>2014–2018</time><h3>台灣大學</h3><p>機械工程</p></li>
-            <li><time>2019–2021</time><h3 lang="en">TU/e</h3><p>控制與機器人</p></li>
-            <li><time>2021</time><h3 lang="en">Vanderlande</h3><p>機器人系統實習</p></li>
-            <li><time>2022–2024</time><h3 lang="en">FARobot</h3><p>多機器人系統</p></li>
-            <li><time>2024–2025</time><h3 lang="en">TAC Dynamics</h3><p>自動化系統</p></li>
-            <li class="current"><time>2025–</time><h3 lang="en">MetAI</h3><p lang="en">Physical AI</p></li>
+      <section class="career" id="career" aria-labelledby="career-heading">
+        <h2 class="visually-hidden" id="career-heading">Experience</h2>
+        <ol class="career-timeline">
+          <li>
+            <p class="career-period">2019 – 2021</p>
+            <h3>TU Eindhoven</h3>
+            <p class="career-field">Control &amp; robotics</p>
+            <p class="career-note">Master’s thesis on situation-aware motion planning</p>
+          </li>
+          <li>
+            <p class="career-period">2022 – 2024</p>
+            <h3>FARobot</h3>
+            <p class="career-field">Multi-robot systems</p>
+            <p class="career-note">Path planning for robot fleets in factories, from simulation to on-site deployment</p>
+          </li>
+          <li>
+            <p class="career-period">2024 – 2025</p>
+            <h3>TAC Dynamics</h3>
+            <p class="career-field">Warehouse automation</p>
+            <p class="career-note">Fleet control and simulation for an automated storage system</p>
+          </li>
+          <li class="current">
+            <p class="career-period">2025 – present</p>
+            <h3>MetAI</h3>
+            <p class="career-field">Technical Lead, AI Team</p>
+            <p class="career-note">3D pipe routing and equipment layout for semiconductor facilities</p>
+          </li>
+        </ol>
+        <details class="career-details">
+          <summary>Experience in detail</summary>
+          <ol class="career-list" id="career-history">
+            <li>
+              <p class="career-period">Apr 2025 – present</p>
+              <div>
+                <h3>MetAI</h3>
+                <p class="career-title">Technical Lead, AI Team <span>since Jul 2026</span><br>Senior AI Reinforcement Learning Engineer</p>
+                <p>3D pipe routing and equipment layout for semiconductor facilities. I separated feasibility checks from optimization, so engineers can judge existing designs and generated ones by the same criteria.</p>
+              </div>
+            </li>
+            <li>
+              <p class="career-period">Apr 2024 – Apr 2025</p>
+              <div>
+                <h3>TAC Dynamics</h3>
+                <p class="career-title">Senior Robotics Engineer</p>
+                <p>Rebuilt the fleet system of an automated warehouse, including deadlock recovery, and validated it in a month-long internal hardware test with real loads. Built a discrete-event simulation to compare storage and retrieval strategies before the hardware was available.</p>
+              </div>
+            </li>
+            <li>
+              <p class="career-period">Feb 2022 – Mar 2024</p>
+              <div>
+                <h3>FARobot</h3>
+                <p class="career-title">Algorithm Engineer</p>
+                <p>Adapted a multi-agent path finding algorithm for narrow factory aisles and deployed it in C++ and ROS&nbsp;2. Raised throughput by over 40% at one panel manufacturing site, working from field logs, simulation and tests with the on-site team.</p>
+              </div>
+            </li>
+            <li>
+              <p class="career-period">Jul – Sep 2021</p>
+              <div>
+                <h3>Vanderlande</h3>
+                <p class="career-title">Robotics Engineer Intern, Veghel, Netherlands</p>
+              </div>
+            </li>
+            <li>
+              <p class="career-period">2019 – 2021</p>
+              <div>
+                <h3>Eindhoven University of Technology</h3>
+                <p class="career-title">M.Sc. in Mechanical Engineering, Control Systems Technology</p>
+                <p>Thesis: Situational-Aware Motion Planning with a Shared Semantic World Model</p>
+              </div>
+            </li>
+            <li>
+              <p class="career-period">2014 – 2018</p>
+              <div>
+                <h3>National Taiwan University</h3>
+                <p class="career-title">B.S. in Mechanical Engineering</p>
+              </div>
+            </li>
           </ol>
-        </div>
-        <details class="career-details" id="career-details">
-          <summary>完整經歷 <span class="career-chevron" aria-hidden="true">⌄</span></summary>
-          <div class="career-history" id="career-history">
-            <div>
-              <h3 class="history-heading">工作經歷</h3>
-              <ol class="history-list">
-                <li>
-                  <div class="history-title"><h4 lang="en">MetAI</h4><span>2025.04–至今</span></div>
-                  <p class="history-role" lang="en">Technical Lead, Hookup &amp; Layout Engines<br>Senior AI Reinforcement Learning Engineer</p>
-                  <p>半導體設施規劃中的規則驗證、設備配置與 3D 管線路由；設計可重用的系統基礎與產品邊界。</p>
-                </li>
-                <li>
-                  <div class="history-title"><h4 lang="en">TAC Dynamics</h4><span>2024.04–2025.04</span></div>
-                  <p class="history-role" lang="en">Senior Robotics Engineer</p>
-                  <p>重新設計與實作倉儲自動化的車隊管理系統，建立離散事件模擬以比較倉儲策略，並負責另一個 AMR 客戶部署中的核心系統整合。</p>
-                </li>
-                <li>
-                  <div class="history-title"><h4 lang="en">FARobot</h4><span>2022.02–2024.03</span></div>
-                  <p class="history-role" lang="en">Algorithm Engineer</p>
-                  <p>多機器人系統的模擬驗證、現場部署與路徑規劃；透過現場紀錄重現問題，在模擬與現場驗證改動。</p>
-                </li>
-                <li>
-                  <div class="history-title"><h4 lang="en">Vanderlande</h4><span>2021.07–2021.09</span></div>
-                  <p class="history-role" lang="en">Robotics Engineer Intern · Veghel, Netherlands</p>
-                </li>
-              </ol>
-            </div>
-            <div>
-              <h3 class="history-heading">教育</h3>
-              <ol class="history-list">
-                <li>
-                  <div class="history-title"><h4 lang="en">Eindhoven University of Technology</h4><span>2019–2021</span></div>
-                  <p class="history-role" lang="en">M.Sc. in Mechanical Engineering<br>Control Systems Technology</p>
-                  <p lang="en">Thesis: Situational-Aware Motion Planning with a Shared Semantic World Model.</p>
-                </li>
-                <li>
-                  <div class="history-title"><h4>國立臺灣大學</h4><span>2014–2018</span></div>
-                  <p class="history-role" lang="en">B.S. in Mechanical Engineering</p>
-                </li>
-              </ol>
-            </div>
-          </div>
         </details>
       </section>
 
-      <section class="judgments" id="judgments" aria-labelledby="judgments-heading">
-        <div class="judgments-intro">
-          <div>
-            <h2 id="judgments-heading">公開判斷</h2>
-            <p class="judgments-purpose">把工程判斷留下來，也把形成它的推理留下來。</p>
-          </div>
-          <p class="judgments-context">從實際工程問題裡形成的看法；完整文章保留它的推理與適用邊界。</p>
+      <section class="projects" id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Selected projects</h2>
+        <!-- To add a project: copy one <article class="project">, add its page in projects/, and its clip and poster in assets/media/. -->
+        <div class="project-grid">
+          <article class="project" aria-labelledby="sap-heading">
+            <div class="clip">
+              <video muted playsinline controls preload="none" width="1064" height="598"
+                poster="assets/media/situation-aware-planning.webp"
+                aria-label="Simulation. A box blocks the robot's lane. While the oncoming lane has a price, the robot drives around the box. Once the oncoming lane is forbidden, it takes the next aisle.">
+                <source src="assets/media/situation-aware-planning.mp4" type="video/mp4">
+              </video>
+              <p class="project-status">Independent research · Simulation</p>
+            </div>
+            <h3 id="sap-heading"><a href="projects/situation-aware-planning.html">Situation-Aware Planning</a></h3>
+            <p>How should a robot drive in a building it shares with people?</p>
+            <p class="project-topics">Semantic world model, explicit rules, search</p>
+            <p class="project-more" aria-hidden="true"><span>Explore project</span></p>
+          </article>
+
+          <article class="project" aria-labelledby="mapf-heading">
+            <div class="clip">
+              <video muted playsinline controls preload="none" width="1080" height="608"
+                poster="assets/media/mapf-splice.webp"
+                aria-label="Simulation. Robots R1, R2 and R3 block each other, receive new paths together and drive on, while R4 follows its original plan.">
+                <source src="assets/media/mapf-splice.mp4" type="video/mp4">
+              </video>
+              <p class="project-status">Independent research · Simulation</p>
+            </div>
+            <h3 id="mapf-heading"><a href="projects/mapf-splice.html">MAPF Splice</a></h3>
+            <p>How do you get a few robots out of a deadlock without stopping the whole fleet?</p>
+            <p class="project-topics">Multi-robot coordination, asynchronous execution</p>
+            <p class="project-more" aria-hidden="true"><span>Explore project</span></p>
+          </article>
         </div>
-        <article class="judgment" aria-labelledby="simulation-heading">
-          <div class="judgment-label"><span>01</span><span lang="en">SIMULATION</span></div>
-          <div class="judgment-content">
-            <div class="judgment-copy">
-              <h3 id="simulation-heading">模擬要多逼真，<br>取決於它要支持什麼判斷。</h3>
-              <p>模擬不需要重現所有現實細節。真正重要的是先定義要回答的工程問題，再決定哪些機制必須保留、哪些可以抽掉，以及實驗結果究竟能支持什麼結論。</p>
-            </div>
-            <aside class="related" aria-labelledby="related-heading">
-              <h4 id="related-heading">延伸文章 <span class="related-language" lang="en">· English</span></h4>
-              <ul>
-                <li><a href="posts/built-for-simulation-not-visualization.html" lang="en">Built for Simulation, Not Visualization</a><time datetime="2026-07">2026.07</time></li>
-                <li><a href="posts/what-is-your-simulation-actually-testing.html" lang="en">What Is Your Simulation Actually Testing?</a><time datetime="2026-08">2026.08</time></li>
-                <li><a href="posts/same-worlds-different-decisions.html" lang="en">Same Worlds, Different Decisions</a><time datetime="2026-08">2026.08</time></li>
-              </ul>
-            </aside>
-          </div>
-        </article>
-        <article class="judgment" aria-labelledby="engineering-decisions-heading">
-          <div class="judgment-label"><span>02</span><span lang="en">ENGINEERING DECISIONS</span></div>
-          <div class="judgment-content">
-            <div class="judgment-copy">
-              <h3 id="engineering-decisions-heading">最佳化之前，<br>先確認我們理解的是同一條規則。</h3>
-              <p>工程規則寫在文件裡，不代表它已經能被軟體正確執行。從既有設計與幾何判斷出發，先對齊可行性標準，才能讓驗證與最佳化建立在相同的工程語意上。</p>
-            </div>
-            <aside class="related" aria-labelledby="engineering-decisions-related">
-              <h4 id="engineering-decisions-related">延伸文章</h4>
-              <ul>
-                <li><a href="posts/verification-before-optimization.html" lang="en">Verification Before Optimization</a><time datetime="2026-11">2026.11</time></li>
-                <li><a href="posts/are-we-optimizing-the-same-problem.html" lang="en">Are We Optimizing the Same Problem?</a><time datetime="2026-11">2026.11</time></li>
-                <li><a href="posts/decision-infrastructure.html">Decision Infrastructure：從工程知識到可執行的決策系統</a><time datetime="2026-11">2026.11</time></li>
-              </ul>
-            </aside>
-          </div>
-        </article>
       </section>
 
-      <section class="thinking" id="writing" aria-labelledby="writing-heading">
-        <div class="thinking-intro">
-          <p class="kicker" lang="en">WRITING</p>
-          <h2 id="writing-heading">最近文章</h2>
-          <p>關於工程、AI 與工作方式的觀察。</p>
+      <section class="split" id="writing" aria-labelledby="writing-heading">
+        <div class="split-intro">
+          <h2 id="writing-heading">Selected writing</h2>
+          <p><a href="writing.html">All articles</a></p>
         </div>
-        <ul class="thought-list">
-          <li><time datetime="2026-11">2026.11</time><p><a href="posts/decision-infrastructure.html">Decision Infrastructure：從工程知識到可執行的決策系統</a> <small>· 中文</small></p></li>
-          <li><time datetime="2026-11">2026.11</time><p><a href="posts/are-we-optimizing-the-same-problem.html" lang="en">Are We Optimizing the Same Problem?</a> <small lang="en">· English</small></p></li>
-          <li><time datetime="2026-11">2026.11</time><p><a href="posts/verification-before-optimization.html" lang="en">Verification Before Optimization</a> <small lang="en">· English</small></p></li>
-          <li><time datetime="2026-11">2026.11</time><p><a href="posts/when-personal-needs-become-software.html">當 AI 讓個人需求也值得被做成軟體</a> <small>· 中文</small></p></li>
-          <li><time datetime="2026-09">2026.09</time><p><a href="posts/when-coding-gets-faster-coordination-becomes-the-bottleneck.html" lang="en">When Coding Gets Faster, Coordination Becomes the Bottleneck</a> <small lang="en">· English</small></p></li>
-        </ul>
-      </section>
-
-      <section class="thinking" id="thinking" aria-labelledby="thinking-heading">
-        <div class="thinking-intro">
-          <p class="kicker" lang="en">CURRENT THINKING</p>
-          <h2 id="thinking-heading">最近在想</h2>
-          <p>還沒有完整答案，先記錄正在形成的假設。</p>
-        </div>
-        <ul class="thought-list">
-          <li><time datetime="2026-11">2026.11</time><p><a href="posts/what-if-agents-were-primary-users.html">如果 Agent 是軟體的主要使用者？</a> <small>· 中文</small></p></li>
+        <!-- Older links point to #judgments and #thinking. -->
+        <span id="judgments"></span><span id="thinking"></span>
+        <ul class="article-list">
+          <li>
+            <time datetime="2026-07">Jul 2026</time>
+            <div><a href="posts/built-for-simulation-not-visualization.html">Built for Simulation, Not Visualization</a>
+            <p>How real a simulation has to be depends on the decision it supports.</p></div>
+          </li>
+          <li>
+            <time datetime="2026-11">Nov 2026</time>
+            <div><a href="posts/verification-before-optimization.html">Verification Before Optimization</a>
+            <p>Checking existing designs first exposes rules that engineers and software read differently.</p></div>
+          </li>
+          <li>
+            <time datetime="2026-08">Aug 2026</time>
+            <div><a href="posts/same-worlds-different-decisions.html">Same Worlds, Different Decisions</a>
+            <p>Comparing strategies on the same simulated problems, and what the results can support.</p></div>
+          </li>
         </ul>
       </section>
     </main>
 
     <footer class="home-footer wrap">
-      <div><p class="footer-name"><span lang="en">Tsung-Yen Tsai</span> · 蔡宗諺</p><p class="footer-role" lang="en">Robotics · Simulation · Physical AI · Engineering Systems</p></div>
-      <nav aria-label="聯絡方式">
-        <a href="https://www.linkedin.com/in/tsungyentsai" target="_blank" rel="noopener" lang="en">LinkedIn</a>
-        <a href="https://github.com/tsungyentsai" target="_blank" rel="noopener" lang="en">GitHub</a>
-        <a href="resume.html" lang="en" aria-label="Resume — General 履歷">Resume</a>
+      <p>Tsung-Yen Tsai · New Taipei, Taiwan</p>
+      <nav class="link-row" aria-label="Footer">
+        <a href="https://github.com/tsungyentsai">GitHub</a>
+        <a href="https://www.linkedin.com/in/tsungyentsai">LinkedIn</a>
+        <a href="resume.html">Resume</a>
         <a href="mailto:tsungyentsai.work@gmail.com">Email</a>
       </nav>
     </footer>
