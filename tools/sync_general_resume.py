@@ -54,9 +54,9 @@ WEB_STYLE = """
 """
 
 TOOLBAR = """
-    <nav class="resume-toolbar" aria-label="履歷導覽" lang="zh-Hant">
-      <a href="index.html">← 回到首頁</a>
-      <a class="download-pdf" href="assets/resume/tsung-yen-tsai-general.pdf" download="Tsung-Yen Tsai - General.pdf">下載 PDF</a>
+    <nav class="resume-toolbar" aria-label="Resume navigation">
+      <a href="index.html">← Home</a>
+      <a class="download-pdf" href="assets/resume/tsung-yen-tsai-general.pdf" download="Tsung-Yen Tsai - General.pdf">Download PDF</a>
     </nav>
 """
 
@@ -76,6 +76,7 @@ def main():
     html = re.sub(r"\s*@import url\('https://fonts\.googleapis\.com/[^']+'\);", "", html)
     html = html.replace("</head>", WEB_STYLE + "</head>", 1)
     html = html.replace("<body>", "<body>" + TOOLBAR, 1)
+    html = re.sub(r"<title>.*?</title>", "<title>Resume | Tsung-Yen Tsai</title>", html, count=1)
     html = "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
     pdf_target = ROOT / "assets/resume/tsung-yen-tsai-general.pdf"
     pdf_target.parent.mkdir(parents=True, exist_ok=True)
