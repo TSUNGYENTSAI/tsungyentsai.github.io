@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tsung-Yen Tsai - general</title>
+  <title>Resume | Tsung-Yen Tsai</title>
   <style>
 
     :root {
@@ -140,6 +140,11 @@
       margin-top: 5px;
     }
 
+    /* When both titles share the technology line and bullets, group them tightly. */
+    .role-list:has(+ .tech) .role-item + .role-item {
+      margin-top: 2px;
+    }
+
     .role-head {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -265,9 +270,9 @@
 </style>
 </head>
 <body>
-    <nav class="resume-toolbar" aria-label="履歷導覽" lang="zh-Hant">
-      <a href="index.html">← 回到首頁</a>
-      <a class="download-pdf" href="assets/resume/tsung-yen-tsai-general.pdf" download="Tsung-Yen Tsai - General.pdf">下載 PDF</a>
+    <nav class="resume-toolbar" aria-label="Resume navigation">
+      <a href="index.html">← Home</a>
+      <a class="download-pdf" href="assets/resume/tsung-yen-tsai-general.pdf" download="Tsung-Yen Tsai - General.pdf">Download PDF</a>
     </nav>
 
   <main class="page">
@@ -277,31 +282,28 @@
       </div>
       <address class="contact">
         <div class="contact-row"><span class="contact-icon">✉</span><span>tsungyentsai.work@gmail.com</span></div>
-        <div class="contact-row"><span class="contact-icon">☎</span><span>+886 975-190-368</span></div>
+
         <div class="contact-row"><span class="contact-icon">in</span><span>linkedin.com/in/tsungyentsai</span></div>
         <div class="contact-row"><span class="contact-icon">🌐</span><span>tsungyentsai.github.io</span></div>
       </address>
     </header>
 
-    <p class="summary">Physical AI and robotics systems engineer with 4+ years building simulation, planning, and optimization systems for industrial automation. Turns physical-world constraints into verifiable workflows, with current technical-lead work across 3D hookup routing and semiconductor layout planning.
-</p>
+    <p class="summary">Robotics software engineer with 4+ years in industrial automation, from multi-robot path planning and simulation to on-site fleet deployment. Currently leading development of 3D pipe routing and equipment layout software for semiconductor facilities.</p>
 
     <section>
       <h2 class="section-title">Experience</h2>
       <article class="experience experience-company">
   <div class="experience-head">
     <div class="experience-title">MetAI</div>
-    <div class="experience-meta">Taipei, Taiwan | Apr 2025 - Present</div>
+    <div class="experience-meta">Taipei, Taiwan</div>
   </div>
   <div class="role-list"><div class="role-item">
   <div class="role-head">
-    <div class="role-title">Technical Lead, Hookup &amp; Layout Engines</div>
+    <div class="role-title">Technical Lead, AI Team</div>
     <div class="role-meta">Jul 2026 - Present</div>
   </div>
-  <div class="tech">Python, Taichi, CUDA, USD, Optuna, PyTorch, Isaac Sim, Omniverse</div>
-  <ul class="resume-bullets"><li>Led productization of a 3D industrial routing foundation, designing immutable layered voxel-world and request-specific routing-mask artifacts with Taichi CUDA occupancy processing, deterministic graph search, and reproducible parameter optimization.
-</li><li>Defined the product architecture and reusable-core / customer-workspace boundary for a semiconductor layout engine spanning domain modeling, deterministic rule verification, and placement workflows.
-</li></ul>
+
+
 </div>
 <div class="role-item">
   <div class="role-head">
@@ -309,11 +311,10 @@
     <div class="role-meta">Apr 2025 - Present</div>
   </div>
 
-  <ul class="resume-bullets"><li>Re-architected the RL training environment for semiconductor tool placement by separating layout data, rule execution, and result rendering, improving reproducibility and reducing layout inspection time by 93%, from about five minutes to 20 seconds.
-</li><li>Built a 0-to-1 3D routing system that turns dense semiconductor layouts and constructability rules into multi-pipe routing candidates for customer and engineering review, treating spatial reasoning as search-and-verify rather than rendering.
-</li></ul>
+
 </div>
 </div>
+  <div class="tech">Python, OpenUSD, Taichi, Optuna, Isaac Sim, PyTorch</div><ul class="resume-bullets"><li>Designed and implemented a 3D pipe routing engine that translates piping design rules into configurable constraints and costs that engineers can combine in A* search.</li><li>Lead technical development for a customer proof of concept, partnering with piping experts to determine which design checks to automate and which decisions to leave to engineers.</li><li>Separated feasibility checks from optimization in equipment placement and pipe routing so engineers can evaluate existing designs and generated alternatives against the same criteria.</li><li>Set the architecture for the layout and piping engines, guide up to three engineers through design and code reviews, and define integration criteria with the product engineering team.</li></ul>
 </article>
 <article class="experience experience-company">
   <div class="experience-head">
@@ -325,14 +326,11 @@
     <div class="role-title">Senior Robotics Engineer</div>
 
   </div>
-  <div class="tech">C#, Python, gRPC, Redis, PostgreSQL, DES</div>
-  <ul class="resume-bullets"><li>Co-defined domain boundaries for an AS/RS warehouse automation platform, helping consolidate 150 microservices into 5 core modules and reduce system-wide memory usage by 30%.
-</li><li>Redesigned and implemented the AS/RS fleet-management system as a modular monolith, replacing distributed coordination with in-process communication and shared state to simplify development and latency-sensitive robot control; validated the system through a month-long hardware integration test with real payload operations.
-</li><li>Owned the core FMS integration for an AMR customer deployment, defining the MES interface and integrating the customer&#39;s production system with the AMR fleet through successful on-site deployment.
-</li><li>Built a discrete-event simulation platform modeling order flow, inventory, container allocation, stack locking, reshuffle, and retrieval logic, enabling randomized comparison of warehouse strategies before full hardware and real-time simulation were available.
-</li></ul>
+  <div class="tech">C#, .NET 8, C++, Python, gRPC, Redis, PostgreSQL</div>
+  <ul class="resume-bullets"><li>Co-defined module boundaries for an automated storage and retrieval system (AS/RS). The team consolidated 150 microservices into five core modules and reduced system-wide memory usage by 30%.</li><li>Rebuilt the AS/RS fleet system as a modular monolith with a C# traffic controller. Adapted the open-source LaCAM3 solver’s C++ interface for deadlock recovery and incorporated payload-dependent collision constraints into rerouting. Validated the system in a month-long internal hardware test with real loads.</li><li>For a separate customer deployment, defined the interface between the manufacturing execution system (MES) and an autonomous mobile robot fleet, then integrated the two systems on site.</li><li>Built a discrete-event simulation to compare inventory allocation, reshuffling and retrieval strategies before warehouse hardware and real-time simulation were available.</li></ul>
 </div>
 </div>
+
 </article>
 <article class="experience experience-company">
   <div class="experience-head">
@@ -344,13 +342,11 @@
     <div class="role-title">Algorithm Engineer</div>
 
   </div>
-  <div class="tech">C++17, Python, ROS 2, Unity</div>
-  <ul class="resume-bullets"><li>Built a hybrid FMS-and-simulation validation platform supporting 100+ simulated AMRs and multi-day continuous reliability testing, so field changes could be reproduced and de-risked before deployment.
-</li><li>Improved throughput 40%+ at a panel-manufacturing AMR site by reconstructing operations from field logs, testing changes in simulation, and validating releases on site with the deployment team.
-</li><li>Developed and deployed a MAPF-based route planner for a tight multi-robot environment, separating planning from execution and adding localization margins for stable real-field operation.
-</li></ul>
+  <div class="tech">C++17, ROS 2, Python, Unity</div>
+  <ul class="resume-bullets"><li>Adapted an open-source multi-agent pathfinding (MAPF) algorithm for narrow factory aisles. Deployed the planner in C++17 and ROS 2, replacing rule-based traffic control while accounting for turning space and localization errors during execution.</li><li>Led integration of fleet software with a Unity and ROS 2 simulator for navigation debugging, tests with 100+ simulated robots and multi-day reliability runs.</li><li>Improved throughput by over 40% at one panel manufacturing site by reconstructing operations from field logs, testing routing and task assignment changes in simulation, and validating them with the on-site team.</li></ul>
 </div>
 </div>
+
 </article>
 <article class="experience experience-compact">
   <div class="experience-head">

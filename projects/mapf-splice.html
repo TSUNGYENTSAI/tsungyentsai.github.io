@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>MAPF Splice | Tsung-Yen Tsai</title>
+    <meta name="description" content="A reference architecture that resolves local deadlocks in a running robot fleet while the other robots keep working. Method, measurements and limits.">
+    <link rel="canonical" href="https://tsungyentsai.github.io/projects/mapf-splice.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsungyentsai.github.io/projects/mapf-splice.html">
+    <meta property="og:title" content="MAPF Splice">
+    <meta property="og:description" content="A reference architecture that resolves local deadlocks in a running robot fleet while the other robots keep working. Method, measurements and limits.">
+    <meta property="og:image" content="https://tsungyentsai.github.io/assets/media/og-mapf-splice.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Three simulated robots block each other in a warehouse aisle.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../stylesheets/styles.css?v=20261223d">
+    <link rel="stylesheet" href="../stylesheets/homepage.css?v=20261223d">
+    <script src="../javascripts/site.js?v=20261223d" defer></script>
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#FCFCFA">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body class="home-page project-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="home-header wrap">
+      <p class="home-name"><a href="../index.html">Tsung-Yen Tsai</a></p>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../writing.html">Writing</a>
+        <a href="../index.html#career">Experience</a>
+        <a href="../resume.html">Resume</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="wrap">
+      <div class="project-intro" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title">MAPF Splice</h1>
+          <p class="lead">How do you get a few robots out of a deadlock without stopping the whole fleet?</p>
+          <p class="project-status">Independent research · Reference architecture with a 2D simulator · Not tested on real robots</p>
+          <ul class="project-links">
+            <li><a class="primary" href="https://youtu.be/ldbatjyPOHA">Watch the film, 4:47</a></li>
+            <li><a href="https://youtube.com/shorts/F3_LfxbWa0I">Short, 0:30</a></li>
+            <li><a href="https://github.com/TSUNGYENTSAI/mapf-splice">Code on GitHub</a></li>
+          </ul>
+        </div>
+        <figure class="clip">
+          <video muted playsinline controls preload="none" width="1080" height="608"
+            poster="../assets/media/mapf-splice.webp"
+            aria-label="Simulation. Robots R1, R2 and R3 block each other, receive new paths together and drive on, while R4 follows its original plan.">
+            <source src="../assets/media/mapf-splice.mp4" type="video/mp4">
+          </video>
+          <figcaption>R1, R2 and R3 are stuck and get new plans together. R4 keeps its own. The clock is paused while the new plans are shown.</figcaption>
+        </figure>
+      </div>
+
+      <section class="split" aria-labelledby="finding">
+        <h2 id="finding">What I found</h2>
+        <div class="prose">
+          <p class="finding">Collision-free paths are not enough to keep a fleet running.</p>
+          <p>It also matters which action waits for which, and when a recovery counts as finished. My first version never broke a safety rule in simulation, yet it finished only 1 of 100 random workloads. The current version finishes all 100. <a href="#results">What changed</a></p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="problem">
+        <h2 id="problem">Between a solver and a running fleet</h2>
+        <div class="prose">
+          <p>Multi-agent path finding (MAPF) returns collision-free paths for a group of robots. The paths assume that all robots move in step.</p>
+          <p>In a running fleet they do not. Robots drive at different speeds, new tasks keep arriving, and most of the fleet should not stop because three robots are stuck. This project is about what has to happen between the solver’s answer and the moving robots.</p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="method">
+        <h2 id="method">How a recovery works</h2>
+        <div class="prose">
+          <p>Normally each robot plans its own route and reserves the next cells. Coordination starts only when that is not enough.</p>
+          <ol>
+            <li><strong>Notice.</strong> The system looks ahead for robots that are about to wait for each other in a circle.</li>
+            <li><strong>Hold.</strong> Only the robots in the circle, and those waiting for them, stop reserving more cells. They finish the moves they were already granted.</li>
+            <li><strong>Confirm.</strong> If the circular wait is still there, it is a deadlock. If not, traffic goes on.</li>
+            <li><strong>Plan.</strong> A MAPF solver finds new paths for the group.</li>
+            <li><strong>Translate.</strong> The paths become actions with explicit dependencies. A robot waits for the action it depends on, not for a clock.</li>
+            <li><strong>Splice.</strong> All plans of the group are replaced in one step, or none. A proposal that no longer matches the fleet is rejected.</li>
+          </ol>
+          <p>The recovery ends there. The next deadlock can be handled while the robots are still driving on their new plans.</p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="results">
+        <h2 id="results">What testing changed</h2>
+        <div class="prose">
+          <p>In version 0.1.0, a recovery ended only when all its robots had arrived. I checked that design with a TLA+ model and with seeded simulation runs. Replacing the plans was safe in every configuration checked. But in 227 of 300 runs the first recovery never finished, because it waited for a robot outside the group that never moved away.</p>
+          <p>Since version 0.2.0, a recovery ends as soon as its new plans are in place. An idle robot that blocks others is also moved aside. Random workloads with the same 100 seeds:</p>
+          <table class="results">
+            <thead><tr><th scope="col">Version</th><th scope="col">Runs that finished all their tasks</th><th scope="col">Keep in mind</th></tr></thead>
+            <tbody>
+              <tr><td><strong>0.1.0</strong></td><td>1 of 100</td><td>No run broke a safety rule. In 99 runs, tasks were left unfinished.</td></tr>
+              <tr><td><strong>0.2.1, idle robots stay</strong></td><td>21 of 100</td><td>The other 79 stopped and reported why. A shorter recovery alone is not enough.</td></tr>
+              <tr><td><strong>0.2.1</strong></td><td>100 of 100</td><td>One map with four robots. This does not prove that every deadlock can be resolved.</td></tr>
+            </tbody>
+          </table>
+          <p>Version 0.1.0 differs in more than these two rules, so its row does not measure a single change.</p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="background">
+        <h2 id="background">Where the question comes from</h2>
+        <div class="prose">
+          <p>I worked on multi-robot path planning at FARobot and on deadlock recovery at TAC Dynamics. This project is separate from that work: a public implementation in which each step between solver and fleet can be read, replayed and tested.</p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="limits">
+        <h2 id="limits">Limits</h2>
+        <div class="prose">
+          <ul>
+            <li>It is a reference implementation with a simulator, not a fleet manager.</li>
+            <li>Robots are points on a grid and can stop at every cell.</li>
+            <li>There is no networking, no ROS and no communication delay.</li>
+            <li>If a robot breaks down in the middle of a plan, the robots that depend on it wait for ever, and nobody is told.</li>
+            <li>Not every deadlock can be resolved. When a recovery fails, the reason is reported.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="more">
+        <h2 id="more">Read more</h2>
+        <div class="prose">
+          <ul>
+            <li><a href="https://github.com/TSUNGYENTSAI/mapf-splice#readme">Overview with recorded runs</a> of each step</li>
+            <li><a href="https://github.com/TSUNGYENTSAI/mapf-splice/blob/main/docs/ARCHITECTURE.md">Architecture</a> and <a href="https://github.com/TSUNGYENTSAI/mapf-splice/blob/main/docs/architecture/deterministic-lifelong-validation.md">all validation runs</a></li>
+            <li><a href="https://github.com/TSUNGYENTSAI/mapf-splice/blob/main/research/README.md">Research notes</a>: model checking and simulation studies behind version 0.2</li>
+            <li>Related article: <a href="../posts/what-is-your-simulation-actually-testing.html">What Is Your Simulation Actually Testing?</a></li>
+          </ul>
+          <p>It builds on published work: PIBT for the joint plan, and the Action Dependency Graph for its execution. The implementation is AI-assisted.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer wrap">
+      <p>Tsung-Yen Tsai · New Taipei, Taiwan</p>
+      <nav class="link-row" aria-label="Footer">
+        <a href="https://github.com/tsungyentsai">GitHub</a>
+        <a href="https://www.linkedin.com/in/tsungyentsai">LinkedIn</a>
+        <a href="../resume.html">Resume</a>
+        <a href="mailto:tsungyentsai.work@gmail.com">Email</a>
+      </nav>
+    </footer>
+  </body>
+</html>

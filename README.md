@@ -5,8 +5,35 @@ physical-world automation: robotics, simulation, optimization.
 
 Static HTML, no build step. Career facts are sourced from my private career
 repository (claims-controlled wording); correct those sources before updating
-the website. Homepage editorial copy and layout are authored in `index.html`,
-using the user-selected visual prototype v3 as the baseline.
+the website. Homepage copy and layout are authored in `index.html`.
+
+## Pages
+
+| Page | Content |
+| --- | --- |
+| `index.html` | Introduction, experience, selected projects, three articles |
+| `projects/` | One page per project: problem, method, results, limits |
+| `writing.html` | All articles by subject; articles in Chinese are marked |
+| `posts/` | The articles |
+| `resume.html` | Generated, see below |
+
+The homepage puts the person first: professional background comes before personal projects.
+A project gets a picture, one question and one line of topics there. Everything else,
+including films, demos and results, belongs on its project page.
+
+**Add a project:** copy one `<article class="project">` in `index.html` and one page in
+`projects/`. Put a clip (MP4, no sound, 16:9), a poster (WebP) and a 1200 × 630 sharing
+image (JPG) in `assets/media/`. Say what the project is (for example "Independent research ·
+Simulation"). The project page opens with the main finding, and gives the conditions next to
+every result. Results come from what the project repository has published.
+
+**Add an article:** add it to `writing.html`.
+
+`javascripts/site.js` plays each clip once when it is on screen, one at a time, and adds the
+Play, Pause and Replay button. It also opens "Experience in detail" for links to `#career-history`.
+With reduced motion or data saving it waits for Play; without JavaScript the native
+controls remain. The clips are crops of the shorts in the local video projects
+`situation-aware-video` (0:00 to 0:17) and `mapf-splice-video/deadlock` (0:03 to 0:18).
 
 ## Writing workflow
 
@@ -28,31 +55,19 @@ the included OFL license. Chinese text falls back to Noto Sans TC when
 installed, then PingFang TC or Microsoft JhengHei. No font CDN is required.
 
 Preview locally with `python3 -m http.server 8765 --bind 127.0.0.1` and open
-`http://127.0.0.1:8765/`. Check the homepage (Career collapsed and expanded) and all four articles
+`http://127.0.0.1:8765/`. Check the homepage, the project pages, `writing.html` and the articles
 at 1440, 768, and 390 px widths after changing shared styles. Wide article
 tables scroll within their own containers; comparison tables stack on mobile.
 
-The homepage uses top navigation and the sequence Hero → compact Career strip
-→ Simulation judgment → Current Thinking. It has one mature judgment and links
-to the three existing English simulation articles. Unfinished questions are
-plain text. Career details and education expand inline with a native `details`
-control; article navigation targets `index.html#career-history`, which reveals
-that disclosure when followed. The standalone career page has been removed.
-The Hero uses `assets/images/yen-cutout.png`, a transparent-background illustration
-made with built-in ImageGen from the user-supplied `assets/images/yen.jpg`.
-The original is preserved; the background-extraction prompt is in
-`assets/images/yen-cutout.prompt.txt`. The homepage applies a mild CSS saturation /
-contrast reduction and an outer-edge mask; the source image stays unchanged.
-On mobile the illustration
-sits beside the name, and the six-entry Career strip scrolls horizontally
-instead of stacking into multiple rows. Main containers own horizontal gutters;
-sections use vertical padding only.
+Articles link to `#writing`, `#career`, `#career-history` and `#thinking` on the homepage;
+keep these ids. The portrait is `assets/images/yen-cutout.webp`, a smaller copy of `yen-cutout.png`, which was made with built-in ImageGen from `assets/images/yen.jpg`
+(prompt in `assets/images/yen-cutout.prompt.txt`).
 
 Article pages keep their existing sticky left sidebar on desktop;
 at 960 px and below it returns to compact top navigation. Homepage changes do
 not require edits to article content or shared styles.
 
-Hero and footer Resume links point to `resume.html`, an HTML reading version
+Resume links point to `resume.html`, an HTML reading version
 with local fonts, a mobile layout, and a PDF download button. Its content comes
 from `career/90_generated/resumes/general/general.html`. The download at
 `assets/resume/tsung-yen-tsai-general.pdf` is a byte-for-byte copy of the latest checked General PDF from
@@ -65,6 +80,5 @@ artifacts. Do not edit generated `resume.html` or the PDF copy directly.
 
 The website refines the source palette with neutral charcoal text (`#303438`)
 and gray supporting text (`#666A70`). Headings and navigation use neutrals;
-gray-blue identifies writing links. The homepage uses muted green for small
-section labels and illustration accents, with thin dividers and open layouts.
+gray-blue identifies text links. Project pages use deep green for the main action, with thin dividers and open layouts.
 Article pages retain their existing spacing and interaction treatment.
