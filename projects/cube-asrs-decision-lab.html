@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cube-ASRS Decision Lab | Tsung-Yen Tsai</title>
+    <meta name="description" content="A simulated cube storage, built to find out which decisions of an automated warehouse are worth optimizing, and where learning helps. Method, measurements and limits.">
+    <link rel="canonical" href="https://tsungyentsai.github.io/projects/cube-asrs-decision-lab.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://tsungyentsai.github.io/projects/cube-asrs-decision-lab.html">
+    <meta property="og:title" content="Cube-ASRS Decision Lab">
+    <meta property="og:description" content="A simulated cube storage, built to find out which decisions of an automated warehouse are worth optimizing, and where learning helps. Method, measurements and limits.">
+    <meta property="og:image" content="https://tsungyentsai.github.io/assets/media/og-cube-asrs-decision-lab.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Two simulated cube storages with the same orders: 24 orders waiting with conventional rules, 2 with the planner.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../stylesheets/styles.css?v=20261223d">
+    <link rel="stylesheet" href="../stylesheets/homepage.css?v=20261224a">
+    <script src="../javascripts/site.js?v=20261223d" defer></script>
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#FCFCFA">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body class="home-page project-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="home-header wrap">
+      <p class="home-name"><a href="../index.html">Tsung-Yen Tsai</a></p>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../writing.html">Writing</a>
+        <a href="../index.html#career">Experience</a>
+        <a href="../resume.html">Resume</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="wrap">
+      <div class="project-intro" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title"><span class="nowrap">Cube-ASRS</span> Decision Lab</h1>
+          <p class="lead">What should an automated warehouse optimize?</p>
+          <p class="project-status">Independent research · Simulation with synthetic orders · Not a real warehouse</p>
+          <ul class="project-links">
+            <li><a class="primary" href="https://youtu.be/jPzxU3OJ9BI">Watch the film, 5:16</a></li>
+            <li><a href="https://youtube.com/shorts/ENf-IQzRSY8">Short, 0:44</a></li>
+            <li><a href="https://github.com/TSUNGYENTSAI/cube-asrs-decision-lab">Code on GitHub</a></li>
+          </ul>
+        </div>
+        <figure class="clip">
+          <video muted playsinline controls preload="none" width="1280" height="720"
+            poster="../assets/media/cube-asrs-decision-lab.webp"
+            aria-label="Two simulations side by side with the same robot and the same orders. With conventional rules more than 20 orders are waiting, with the planner between one and four.">
+            <source src="../assets/media/cube-asrs-decision-lab.mp4" type="video/mp4">
+          </video>
+          <figcaption>The same robot and the same orders on one busy day, at 12× speed. Conventional rules on the left, the planner on the right.</figcaption>
+        </figure>
+      </div>
+
+      <section class="split" aria-labelledby="finding">
+        <h2 id="finding">What I found</h2>
+        <div class="prose">
+          <p class="finding">Two of the three decisions give almost all the gain.</p>
+          <p>With conventional rules, the simulated robot needs 74 minutes for 100 orders. If a planner chooses the next order and the place where each box goes back, it needs 41. Planning the third decision as well saves only 4 more seconds.</p>
+          <p>These times hold when all orders are known in advance, and orders for the same box are not merged. <a href="#results">All conditions</a></p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="problem">
+        <h2 id="problem">Three decisions</h2>
+        <div class="prose">
+          <p>A cube storage is an automated storage and retrieval system (AS/RS) in which boxes stand in stacks and a robot reaches them from above. If the ordered box is not on top, the boxes above it have to move first.</p>
+          <figure>
+            <div class="figure-scroll" tabindex="0" role="group" aria-label="The three decisions"><img src="../assets/media/cube-asrs-three-decisions.webp" width="1280" height="540" loading="lazy" decoding="async" alt="Relocation: where does the box on top go? Conventional rule: nearest stack. Scheduling: which order comes next? Conventional rule: order of arrival. Return placement: where does the box go back? Conventional rule: old place."></div>
+            <figcaption>The conventional rules are the starting point of every comparison.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="method">
+        <h2 id="method">How I compare them</h2>
+        <div class="prose">
+          <ol>
+            <li><strong>The simulator decides what is possible and how long it takes.</strong> A strategy only picks among legal moves, and never sees an order that has not arrived.</li>
+            <li><strong>The planner tries its options in simulation</strong> and takes the best one. Orders it does not know yet are sampled.</li>
+            <li><strong>Every comparison is paired.</strong> All strategies get the same boxes, the same orders and the same arrival times.</li>
+            <li><strong>A recorded run is checked before it is shown.</strong> The inventory is rebuilt from the robot’s motions alone, and has to match the recorded result.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="results">
+        <h2 id="results">What I measured</h2>
+        <div class="prose">
+          <p>All of this is simulation: one robot, one workstation, 27 boxes in nine stacks. Times are means over 100 simulated days with 100 synthetic orders each.</p>
+          <p>First, all orders of the day are known in advance:</p>
+          <table class="minutes">
+            <thead><tr><th scope="col">What the planner decides</th><th scope="col">Minutes for 100 orders</th></tr></thead>
+            <tbody>
+              <tr><td>Nothing (conventional rules)</td><td>74</td></tr>
+              <tr><td>Relocation</td><td>68</td></tr>
+              <tr><td>Return placement</td><td>64</td></tr>
+              <tr><td>Scheduling</td><td>51</td></tr>
+              <tr><td><strong>Scheduling and return placement</strong></td><td><strong>41</strong></td></tr>
+              <tr><td>All three</td><td>41</td></tr>
+            </tbody>
+          </table>
+          <p>Two one-line rules, quickest order first and back to the quickest place, already get to 46. Orders for the same box are not merged, which makes the gain larger. With 27 different boxes, each ordered once, the time still drops from 21 to 15 minutes.</p>
+          <p>Other questions need other conditions:</p>
+          <table class="results">
+            <thead><tr><th scope="col">Question</th><th scope="col">Result</th><th scope="col">Keep in mind</th></tr></thead>
+            <tbody>
+              <tr><td><strong>When does optimizing pay off?</strong></td><td>When orders pile up. On the busiest days the average wait drops from 9.1 to 2.8 minutes, on quiet days only from 55 to 50 seconds.</td><td>Orders arrive during the day, and the robot knows only those that have arrived.</td></tr>
+              <tr><td><strong>Is a better relocation rule worth it?</strong></td><td>Hardly. The nearest stack is 0.2% slower than the exact optimum.</td><td>Relocation is the only decision, every box is equally likely, and the next orders are unknown.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="learned">
+        <h2 id="learned">What learning adds</h2>
+        <div class="prose">
+          <p><strong>Learning the decision did not help.</strong> I trained 60 networks with DQN and PPO to choose where a box in the way should go. None of them beats the nearest stack. The size of the network is not the reason: taught the best answers directly, the same network comes within two seconds of the optimum for 100 orders. Why DQN and PPO fall short is still open.</p>
+          <p><strong>Learning the missing information helped, when there was a pattern.</strong> In this test, six popular boxes get 80% of the orders, and the robot knows only the current one. A forecast cuts the time for 100 orders from 64 to 51 minutes. Counting past orders does as well as a neural network.</p>
+          <p>A forecast also gets old. When the popular boxes had changed, the planner needed 70 minutes, more than without any forecast.</p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="background">
+        <h2 id="background">Where the question comes from</h2>
+        <div class="prose">
+          <p>I once worked on a storage system like this. We built the simulation first, and it needed answers that we did not have. Are all orders known in advance, or do they keep arriving? Before choosing an algorithm, I had to find out what problem we were solving.</p>
+          <p>This project is separate from that work. The scenarios, the geometry and the timing are made up, and it contains no code, customer data or performance figures of a former employer.</p>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="limits">
+        <h2 id="limits">Limits</h2>
+        <div class="prose">
+          <ul>
+            <li>It is a simulation with synthetic orders and fixed motion times.</li>
+            <li>There is one robot and one workstation: no traffic, no handover, no waiting for people.</li>
+            <li>Several robots, real orders, deadlines and replenishment were not tested.</li>
+            <li>The planner is not proven to be optimal. A better one could save more.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="more">
+        <h2 id="more">Read more</h2>
+        <div class="prose">
+          <ul>
+            <li><a href="https://github.com/TSUNGYENTSAI/cube-asrs-decision-lab#readme">Overview</a>, with instructions to run it</li>
+            <li><a href="https://github.com/TSUNGYENTSAI/cube-asrs-decision-lab/blob/main/docs/OPERATING_DAYS.md">The model</a> and what it leaves out</li>
+            <li><a href="https://github.com/TSUNGYENTSAI/cube-asrs-decision-lab/blob/main/experiments/operations/REPORT.md">Study report</a> with standard errors, and the <a href="https://github.com/TSUNGYENTSAI/cube-asrs-decision-lab/blob/main/experiments/operations/PROTOCOL.md">protocol</a> (both in Chinese)</li>
+            <li>Related articles: <a href="../posts/same-worlds-different-decisions.html">Same Worlds, Different Decisions</a> and <a href="../posts/built-for-simulation-not-visualization.html">Built for Simulation, Not Visualization</a></li>
+          </ul>
+          <p>The direction is mine, and the code was written together with Claude.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer wrap">
+      <p>Tsung-Yen Tsai · New Taipei, Taiwan</p>
+      <nav class="link-row" aria-label="Footer">
+        <a href="https://github.com/tsungyentsai">GitHub</a>
+        <a href="https://www.linkedin.com/in/tsungyentsai">LinkedIn</a>
+        <a href="../resume.html">Resume</a>
+        <a href="mailto:tsungyentsai.work@gmail.com">Email</a>
+      </nav>
+    </footer>
+  </body>
+</html>
