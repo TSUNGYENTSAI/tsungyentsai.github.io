@@ -22,18 +22,20 @@ A project gets a picture, one question and one line of topics there. Everything 
 including films, demos and results, belongs on its project page.
 
 **Add a project:** copy one `<article class="project">` in `index.html` and one page in
-`projects/`. Put a clip (MP4, no sound, 16:9), a poster (WebP) and a 1200 × 630 sharing
-image (JPG) in `assets/media/`. Say what the project is (for example "Independent research ·
-Simulation"). The project page opens with the main finding, and gives the conditions next to
-every result. Results come from what the project repository has published.
+`projects/`. Put a clip (MP4, no sound, 16:9), a poster (WebP) and a 1200 × 630 sharing image
+(JPG) in `assets/media/`. Say what the project is (for example "Independent research ·
+Simulation"). With an odd number of projects the last card lies across the row by itself. The
+project page opens with the main finding, and gives the conditions next to every result. Results
+come from what the project repository has published.
 
 **Add an article:** add it to `writing.html`.
 
 `javascripts/site.js` plays each clip once when it is on screen, one at a time, and adds the
 Play, Pause and Replay button. It also opens "Experience in detail" for links to `#career-history`.
 With reduced motion or data saving it waits for Play; without JavaScript the native
-controls remain. The clips are crops of the shorts in the local video projects
-`situation-aware-video` (0:00 to 0:17) and `mapf-splice-video/deadlock` (0:03 to 0:18).
+controls remain. The clips are crops of the films in the local repository `project-video`:
+`situation-aware/one-line` (0:00 to 0:17), `mapf-splice/deadlock` (0:03 to 0:18) and
+`cube-asrs/long` (0:00 to 0:08).
 
 ## Writing workflow
 

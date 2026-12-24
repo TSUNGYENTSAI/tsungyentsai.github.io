@@ -76,6 +76,14 @@
 .home-page .project > .project-more { margin-top: auto; padding-top: 14px; font-size: 16px; }
 .project-more span { color: var(--secondary-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .project:hover .project-more span { color: var(--accent-text); text-decoration-thickness: 2px; }
+/* A last card without a neighbour lies across the row, so the grid works for any number of projects. */
+@media (min-width: 641px) {
+  .project:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template: 1fr auto auto 1fr / repeat(2, minmax(0, 1fr)); column-gap: inherit; }
+  .project:last-child:nth-child(odd) .clip { grid-row: 1 / -1; }
+  .project:last-child:nth-child(odd) > :not(.clip) { grid-column: 2; }
+  .home-page .project:last-child:nth-child(odd) > h3 { align-self: end; margin-top: 0; }
+  .home-page .project:last-child:nth-child(odd) > .project-more { margin-top: 0; }
+}
 .project .clip-toggle, .project video[controls] { position: relative; z-index: 1; }
 .home-page .project > p { margin-top: 6px; font-size: 18px; line-height: 1.5; }
 .home-page .project > .project-topics { color: var(--muted); font-size: 16px; }
@@ -123,6 +131,10 @@
 .results th, .results td { padding: 12px 16px 12px 0; line-height: 1.5; }
 .results th { background: none; }
 .results td + td + td { color: var(--muted); }
+.home-page .prose .minutes { width: auto; margin-top: 16px; }
+.minutes th, .minutes td { padding: 8px 40px 8px 0; line-height: 1.5; }
+.minutes th { background: none; }
+.minutes th + th, .minutes td + td { padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; }
 
 .home-footer { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 20px 32px; }
 .home-footer::before { content: ""; position: absolute; top: 0; inset-inline: 36px; height: 1px; background: var(--border); }
@@ -171,6 +183,7 @@
   .results tr { padding-block: 14px; border-bottom: 1px solid var(--border); }
   .results td { padding: 0; border: 0; }
   .results td + td { margin-top: 6px; }
+  .minutes th:first-child, .minutes td:first-child { padding-right: 16px; }
 }
 @media print {
   .home-header nav, .link-row, .clip, .hero-portrait { display: none; }
